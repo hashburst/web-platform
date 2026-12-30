@@ -324,6 +324,27 @@ acceptable:
 
 ---
 
+## TEP directory contract for the next portal deployment
+
+The HB-TEP page requests `GET /api/hashburst/tep/registry` while the view is
+visible. Publish this same-origin route only from a trusted observer. Forward
+only its public summary at `/v1/tep/registry`. Disable caching and redirects.
+Keep the observer, signing keys and transport control interfaces private.
+
+The observer must verify the authorized production network, finalized checkpoint,
+registration and presence proofs before reporting `dns_source=tep_ledger_live`.
+The browser checks consistency and expiry. It cannot authenticate the ledger
+on its own. Use a non-success status until the observer is ready.
+
+- `network_id`, `checkpoint_id` and each unique `members[].address` use 64 lowercase hex characters.
+- `registered` counts all members. `confirmed` counts only entries with `confirmed=true`.
+- `observed_at` and `expires_at` are integer Unix seconds, 30 seconds apart.
+- The panel refreshes every 10 seconds. An expired, malformed, static or
+  test response clears the membership list. Legacy transport telemetry remains
+  independent. An unconfirmed member may still be registered.
+
+Run `node tests/registry.test.js` offline to exercise the page contract.
+
 ## Support
 
 Issues: <https://github.com/hashburst>
