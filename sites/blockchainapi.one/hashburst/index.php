@@ -215,6 +215,12 @@ a.hvm-wallet-link:focus-visible{outline:2px solid #bce4ff;outline-offset:3px}
 .tep-stack{margin-top:28px}
 .tep-stack pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
 .node-field-value{overflow-wrap:anywhere}
+
+  #tep-directory .section-header { flex-wrap:wrap; gap:10px; }
+  #tep-directory [data-counts] { font-size:15px; font-weight:600; padding:14px 0; }
+  #tep-directory ol { max-height:320px; overflow:auto; list-style:none; padding:0; }
+  #tep-directory li { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--border); }
+  #tep-directory code { color:var(--blue-light); font-size:13px; overflow-wrap:anywhere; min-width:0; }
 </style>
 </head>
 <body>
@@ -375,11 +381,24 @@ a.hvm-wallet-link:focus-visible{outline:2px solid #bce4ff;outline-offset:3px}
 
   
   <div class="view" id="view-tep">
+    <section class="section" id="tep-directory">
+      <div class="section-header">
+        <div>
+          <div class="section-title">TEP ledger membership</div>
+          <div class="section-sub" data-note>Waiting for the verified registry.</div>
+        </div>
+        <span data-state class="badge badge-muted">Unverified</span>
+      </div>
+      <div class="tep-peers-wrap">
+        <p data-counts aria-live="polite"></p>
+        <ol data-rows></ol>
+      </div>
+    </section>
     <div class="section">
       <div class="section-header">
         <div>
-          <div class="section-title">HashBurst Transport Encrypted Protocol (HB-TEP)</div>
-          <div class="section-sub">Live HB-TEP transport telemetry: X25519 ECDH key agreement, AES-256-GCM authenticated encryption and peer discovery. Status and peer information are loaded from the public TEP API.</div>
+          <div class="section-title">HB-TEP transport</div>
+          <div class="section-sub">Transport keys and activity come from the peer service. They do not prove admission to the ledger.</div>
         </div>
         <span id="tep-dns-source" class="badge badge-muted">Loading...</span>
       </div>
@@ -387,7 +406,7 @@ a.hvm-wallet-link:focus-visible{outline:2px solid #bce4ff;outline-offset:3px}
       <div id="tep-content" class="hidden">
         <div class="tep-grid" id="tep-stats-grid"></div>
         <div class="tep-peers-wrap">
-          <div class="tep-peers-title">PEER LIST</div>
+          <div class="tep-peers-title">TRANSPORT PEERS</div>
           <table>
             <thead>
               <tr><th>Node ID</th><th>IP</th><th>Port</th><th>Status</th><th>Last Seen</th><th>Latency</th></tr>
@@ -910,6 +929,67 @@ function tepPeerRow(p) {
   return tr;
 }
 
+(function () {
+  const panel = document.getElementById('tep-directory');
+  const label = panel.querySelector('[data-state]');
+  const note = panel.querySelector('[data-note]');
+  const rows = panel.querySelector('[data-rows]');
+  const totals = panel.querySelector('[data-counts]');
+  const tab = document.getElementById('view-tep');
+  let seq = 0, expiry;
+  function reset() {
+    clearTimeout(expiry);
+    rows.replaceChildren();
+    totals.textContent = 'No current membership snapshot';
+    label.className = 'badge badge-muted';
+    label.textContent = 'Unverified';
+    note.textContent = 'Transport information below is independent of ledger membership.';
+  }
+  async function refresh() {
+    const current = ++seq;
+    if (document.hidden || !tab.classList.contains('active')) { reset(); return; }
+    try {
+      const r = await fetch('/api/hashburst/tep/registry', {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(7000)});
+      if (!r.ok) throw Error();
+      const p = await r.json();
+      if (current !== seq) return;
+      const now = Date.now();
+      const digest = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
+      if (p.dns_source !== 'tep_ledger_live' || !digest(p.network_id) || !digest(p.checkpoint_id) ||
+          !Number.isSafeInteger(p.expires_at) || !Number.isSafeInteger(p.observed_at) ||
+          p.expires_at - p.observed_at !== 30 || p.observed_at * 1000 > now || p.expires_at * 1000 <= now ||
+          !Array.isArray(p.members) || !p.members.length || p.registered !== p.members.length ||
+          p.members.some(x => !digest(x.address) || typeof x.confirmed !== 'boolean') ||
+          new Set(p.members.map(x=>x.address)).size !== p.registered ||
+          p.members.filter(x=>x.confirmed).length !== p.confirmed) throw Error();
+      const frag = document.createDocumentFragment();
+      for (const m of p.members) {
+        const row = document.createElement('li');
+        const code = document.createElement('code');
+        code.textContent = m.address;
+        const state = document.createElement('span');
+        state.className = m.confirmed ? 'badge badge-green' : 'badge badge-muted';
+        state.textContent = m.confirmed ? 'Confirmed' : 'Unconfirmed';
+        row.append(code, state);
+        frag.append(row);
+      }
+      clearTimeout(expiry);
+      const left = p.expires_at*1000 - Date.now();
+      if (left<=0) throw Error();
+      expiry = setTimeout(reset,left);
+      label.className = 'badge badge-green';
+      label.textContent = 'Finalized TEP ledger';
+      totals.textContent = p.registered + ' registered · ' + p.confirmed + ' confirmed present';
+      note.textContent = 'Checkpoint ' + p.checkpoint_id.slice(0,16) + '… · ' + new Date(p.observed_at*1000).toISOString();
+      rows.replaceChildren(frag);
+    } catch { if (current===seq) reset(); }
+  }
+  new MutationObserver(refresh).observe(tab,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',refresh);
+  setInterval(refresh,10000);
+  reset();refresh();
+})();
+
 async function loadTEPDetail() {
   showEl($('tep-loading'), true);
   $('tep-loading').className = 'loading';
@@ -920,7 +1000,7 @@ async function loadTEPDetail() {
     const onChain = t.dns_source === 'blockchain';
 
     const src = $('tep-dns-source');
-    src.textContent = onChain ? 'Reported source: Blockchain DNS' : 'Reported source: ' + (t.dns_source === 'static' ? 'Static peer registry' : (t.dns_source || 'unspecified'));
+    src.textContent = onChain ? 'Transport source · Blockchain DNS' : 'Transport source · ' + (t.dns_source === 'static' ? 'Static peer registry' : (t.dns_source || 'unspecified'));
     src.className = 'badge ' + (onChain ? 'badge-green' : 'badge-yellow');
 
     const peers = Array.isArray(t.peers) ? t.peers : [];
