@@ -240,6 +240,7 @@ a.hvm-wallet-link:focus-visible{outline:2px solid #bce4ff;outline-offset:3px}
     <button data-view="storage" id="nav-storage">Sovereign Storage</button>
     <button data-view="hvm" id="nav-hvm">HVM Network</button>
     <a class="navlink" href="/hashburst/mining.php">Mining Operations</a>
+    <a class="navlink" href="/hashburst/node-guide/">Node guide</a>
   </nav>
   <div class="header-status">
     <span class="status-dot" id="status-dot"></span>

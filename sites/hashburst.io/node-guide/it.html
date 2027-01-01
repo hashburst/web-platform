@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida al Full Node · v2.2.3 | HashBurst</title><meta name="referrer" content="no-referrer">
+<style>*{box-sizing:border-box}
+:root{--ink:#112c3c;--muted:#415d6b;--line:#d5e0e5;--deep:#0b2836;--teal:#086956;--mint:#88f5cb}
+body{margin:0;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+.wrap{width:min(1150px,91%);margin:auto}
+header,footer,.hero{background:var(--deep);color:#eff9f9}
+header{border-bottom:1px solid #34515b}
+header .wrap,footer .wrap,.brand,.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header .wrap{padding:18px 0}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:3px solid #f19529;outline-offset:4px}
+.brand{font-size:19px;font-weight:700;text-decoration:none}
+.brand b{border-radius:8px;background:var(--mint);color:var(--deep);font:bold 18px/36px ui-monospace,monospace;text-align:center;width:40px;letter-spacing:-.08em}
+.hero{background:radial-gradient(ellipse at 86% 89%,#165451,transparent 58%),var(--deep)}
+.hero .wrap,.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;padding:64px 0;align-items:center}
+h1,h2,p{margin:0}
+small,.label,em,.hash,.num,nav span{font:600 13px/1.6 ui-monospace,monospace}
+small{letter-spacing:.1em;color:var(--mint)}
+h1{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.055em;line-height:1.1;margin:.25em 0}
+.hero p{color:#d6e8ed}
+.cta{justify-content:flex-start;gap:16px 26px;margin-top:30px;font-weight:600;font-size:16px}
+.primary{padding:12px 19px;background:var(--mint);color:var(--deep);border-radius:6px;text-decoration:none}
+.primary:hover{background:#fff}
+aside{padding:24px 28px;border:1px solid #5b807d;background:#0b2933d6;border-radius:12px}
+h2{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.03em;line-height:1.22}
+aside h2{margin:10px 0 4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+em{letter-spacing:.02em;border:1px solid #548f84;color:var(--mint);padding:2px 6px;border-radius:4px;font-size:12px}
+aside p{font-size:15px}
+.label,.hash{display:block;font-weight:400}
+.label{color:#abcacb;margin-top:15px}
+.hash{overflow-wrap:anywhere}
+.layout{grid-template-columns:minmax(205px,27%) minmax(0,1fr);align-items:start}
+nav{position:sticky;top:24px}
+nav small,nav span,.num,summary{color:var(--teal)}
+nav a{display:flex;gap:16px;align-items:baseline;text-decoration:none;font-size:15px;font-weight:600;border-bottom:1px solid var(--line);padding:13px 0}
+nav a:hover{text-decoration:underline}
+section{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;scroll-margin-top:24px}
+section+section{padding-top:35px;margin-top:35px;border-top:1px solid var(--line)}
+.num{font-size:16px;border:1px solid #abd7ca;align-self:start;padding:4px 9px;border-radius:6px}
+article p{color:var(--muted);max-width:70ch;margin:14px 0 0;overflow-wrap:anywhere}
+details{margin-top:20px;background:#eff7f5;border-radius:6px}
+summary{cursor:pointer;padding:12px 16px;font-weight:600}
+pre{margin:0;background:#112c3c;color:white;overflow:auto;padding:16px;border-radius:0 0 6px 6px;font-size:14px;line-height:1.6}
+footer .wrap{font-size:14px;padding:24px 0}
+@media(max-width:820px){.hero .wrap,.layout{grid-template-columns:100%;gap:34px;padding:34px 0}nav{position:static}section{display:block}.num{display:inline-block;margin-bottom:12px}aside{padding:19px}body{font-size:16px}.cta{gap:16px}header .wrap{font-size:14px}.brand{font-size:16px}}
+@media print{body{font-size:11pt}.hero .wrap,.layout{display:block;padding:0}header,nav,footer,.cta{display:none}.hero,.hero p,aside,small,.label,em{background:white;color:black}aside{margin:1rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head>
+<body><header><div class="wrap"><a class="brand" href="/"><b aria-hidden="true">HB</b>HashBurst</a><a hreflang="en" href="index.html">English</a></div></header>
+<main><div class="hero"><div class="wrap">
+<div><small>NODE INSTALLER &nbsp; / &nbsp; LINUX</small><h1>Guida al Full Node</h1>
+<p>Dal download firmato alla prima verifica dei servizi.</p>
+<div class="cta"><a class="primary" href="https://github.com/hashburst/node-installer/releases/tag/v2.2.3">Scarica v2.2.3</a><a href="https://github.com/hashburst/node-installer/blob/0a5587346ea01c4a636a6d48a0e72d5735ac4de2/docs/operations/INSTALLER-v2.2.3-PRODUCTIVE.md">Manuale operativo</a></div></div>
+<aside><small>RIFERIMENTI RELEASE</small><h2>v2.2.3 <em>PRODUCTIVE</em></h2>
+<p>11 asset &nbsp; · &nbsp; 2 firme Ed25519</p>
+<div class="label">Git commit</div><a class="hash" href="https://github.com/hashburst/node-installer/commit/0a5587346ea01c4a636a6d48a0e72d5735ac4de2">0a5587346ea01c4a636a6d48a0e72d5735ac4de2</a>
+<div class="label">release-payload.json &nbsp; SHA-256</div><code class="hash">e607dcdc4313841b129e7f44fbbb62cdf421aefd9d8ff5fe737808f71dc5b571</code></aside>
+</div></div>
+<div class="wrap layout"><nav aria-label="Guida"><small>IN QUESTA GUIDA</small><a href="#step-1"><span>01</span>Scegli il profilo</a><a href="#step-2"><span>02</span>Verifica la distribuzione</a><a href="#step-3"><span>03</span>Conferma l’ammissione del nodo</a><a href="#step-4"><span>04</span>Avvia la macchina autorizzata</a><a href="#step-5"><span>05</span>Wallet, migrazione e mining</a></nav>
+<article><section id="step-1"><div class="num">01</div><div><h2>Scegli il profilo</h2><p>Usa un host Linux dedicato con systemd, Git, Python 3.10 o successivo e cryptography. Preserva servizi, identità e ledger esistenti. Verifica di poter ripristinare i dati interessati.</p><p>Entrambi i profili avviano un osservatore HVM mainnet e Web3 locale. Scegli observer per seguire HVM. Scegli full-node solo dopo l’ammissione indipendente a HB-TEP e la connessione allo storage privato. Entrambi i profili escludono il ruolo di validazione.</p></div></section><section id="step-2"><div class="num">02</div><div><h2>Verifica la distribuzione</h2><p>Salva gli 11 asset della release in una nuova directory. Escludi i due archivi sorgente automatici di GitHub. Usa una copia Git pulita e fidata al commit della release. Conferma commit, impronta dell’autorità e digest di release-payload.json con l’operatore su un canale indipendente.</p><p>In una nuova sessione Bash, imposta SIGNED con il percorso assoluto degli asset e APPROVED_PAYLOAD_SHA256 con il digest approvato. Dalla radice del repository, stage verifica le due firme Ed25519 e l’inventario. Scrive staged.json in una directory privata e lascia i servizi invariati. Fermati a ogni errore.</p><details><summary>Mostra i comandi di verifica</summary><pre tabindex="0"><code>set -eu
+COMMIT=0a5587346ea01c4a636a6d48a0e72d5735ac4de2
+test &quot;$(git rev-parse &#x27;refs/tags/v2.2.3^{commit}&#x27;)&quot; = &quot;$COMMIT&quot;
+test &quot;$(git rev-parse HEAD)&quot; = &quot;$COMMIT&quot;
+test -z &quot;$(git status --porcelain)&quot;
+test &quot;$APPROVED_PAYLOAD_SHA256&quot; = e607dcdc4313841b129e7f44fbbb62cdf421aefd9d8ff5fe737808f71dc5b571
+PRIVATE_STAGE=&quot;$(mktemp -d)&quot;
+python3 -I -B bin/hb-v223-productive stage --commit &quot;$COMMIT&quot; \
+  --approved-payload-sha256 &quot;$APPROVED_PAYLOAD_SHA256&quot; \
+  --directory &quot;$SIGNED&quot; --stage-parent &quot;$PRIVATE_STAGE&quot;</code></pre></details></div></section><section id="step-3"><div class="num">03</div><div><h2>Conferma l’ammissione del nodo</h2><p>Segui il manuale operativo per predisporre identità dell’osservatore, utente dedicato, ledger, bootnode approvati, hvm.json, site.json e altezza minima finalizzata. Ogni macchina richiede una propria identità. Conserva l’ingresso esistente e le chiavi private dove si trovano.</p><p>Per full-node, il lettore locale su 48009 deve restituire iscrizioni aggiornate dal ledger per il nodo locale e almeno un peer remoto ammesso. Verifica HB Files con IPFS privato su 8091 e l’aggregatore su 8094. Un registro statico o un checkpoint di test non autorizzano il passaggio. Mantieni privati i servizi interni.</p></div></section><section id="step-4"><div class="num">04</div><div><h2>Avvia la macchina autorizzata</h2><p>Questo comando modifica la macchina di destinazione. Prosegui nella stessa sessione solo dopo l’approvazione del sito. Imposta SITE_SHA256 con il digest di site.json autorizzato in modo indipendente. Se il nodo è gestito dall’operatore, segui la sua procedura ed evita un secondo avvio.</p><p>Dopo l’esito positivo verifica profilo, altezza ed entrambi i servizi in /opt/hashburst-v223-$COMMIT/activated.json. Controlla separatamente lo stato corrente. In caso di interruzione esamina le unità dedicate e lo stato conservato prima di riprovare. Non cancellare il ledger per risolvere un errore.</p><details><summary>Mostra il comando di attivazione</summary><pre tabindex="0"><code>set -eu
+test &quot;$(git rev-parse HEAD)&quot; = &quot;$COMMIT&quot;
+test -z &quot;$(git status --porcelain)&quot;
+sudo /usr/bin/python3 -I -B bin/hb-v223-productive activate \
+  --directory &quot;$SIGNED&quot; --commit &quot;$COMMIT&quot; \
+  --approved-payload-sha256 &quot;$APPROVED_PAYLOAD_SHA256&quot; --site-sha256 &quot;$SITE_SHA256&quot;</code></pre></details></div></section><section id="step-5"><div class="num">05</div><div><h2>Wallet, migrazione e mining</h2><p>La creazione di un wallet non conferisce l’ammissione alla rete né garantisce HBT. Gli utenti esistenti usano un trasferimento individuale cifrato. Custodisci localmente i segreti del wallet. Non caricare su pagine pubbliche keystore, frasi di recupero o elenchi di vecchie credenziali.</p><p>La release include il catalogo dei provider RainbowMiner. I binari di terzi richiedono verifiche separate. Mining, pagamenti, rotazione delle credenziali e automazione AI richiedono decisioni specifiche dell’operatore.</p></div></section></article></div></main>
+<footer><div class="wrap"><span>HashBurst · Node Installer v2.2.3</span><a href="/">Torna al sito</a></div></footer></body></html>
