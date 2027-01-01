@@ -30,3 +30,7 @@ Protocol implementation and node runtime code do not belong here.
 Web-server routes that expose an existing public observer or gateway may be maintained here when they exist only to support a web property. The underlying observer, RPC, EVM gateway, consensus service, and network configuration remain outside this repository.
 
 No private key, validator credential, founder credential, administrative RPC secret, or signing operation is permitted in this repository.
+
+## Node Installer v2.2.3
+
+Use the [English guide](docs/NODE-GUIDE-EN.md) or [guida italiana](docs/NODE-GUIDE-IT.md). The explorer serves the English edition. The native site serves both. Regenerate the static pages with `python3 -I -B modules/node_guide.py` and check for drift with `python3 -I -B modules/node_guide.py --check`. The website has no activation, wallet or credential collection endpoint.
