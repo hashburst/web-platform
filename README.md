@@ -34,3 +34,10 @@ No private key, validator credential, founder credential, administrative RPC sec
 ## Node Installer v2.2.3
 
 Use the [English guide](docs/NODE-GUIDE-EN.md) or [guida italiana](docs/NODE-GUIDE-IT.md). The explorer serves the English edition. The native site serves both. Regenerate the static pages with `python3 -I -B modules/node_guide.py` and check for drift with `python3 -I -B modules/node_guide.py --check`. The website has no activation, wallet or credential collection endpoint.
+
+## HB-TEP directory
+
+The portal polls the same-origin ledger summary every 10 seconds. Only a fresh
+G4 snapshot can populate membership. Transport contacts remain diagnostic.
+See [API contract](docs/public-api.md) and the [English](docs/NODE-GUIDE-EN.md)
+and [Italian](docs/NODE-GUIDE-IT.md) guides for Installer v2.2.3.

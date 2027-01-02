@@ -357,7 +357,7 @@ a.hvm-wallet-link:focus-visible{outline:2px solid #bce4ff;outline-offset:3px}
       <div class="section-header">
         <div>
           <div class="section-title">HB-TEP Node Discovery</div>
-          <div class="section-sub">Live node identities and peer discovery reported by the HB-TEP registry.</div>
+          <div class="section-sub">Transport contacts and their last reported activity. See HB-TEP for finalized membership.</div>
         </div>
         <span class="section-badge" id="nodes-count">- nodes</span>
       </div>
@@ -908,7 +908,7 @@ async function loadNodes() {
       grid.appendChild(card);
     }
     if (!t.peers.length) grid.appendChild(el('p', null, 'No peers returned.'));
-    $('nodes-loading').textContent = 'Registry: ' + (t.dns_source === 'blockchain' ? 'blockchain' : t.dns_source === 'static' ? 'local TEP registry' : 'source not reported') + '. Updated ' + new Date().toISOString();
+    $('nodes-loading').textContent = 'Transport configuration · ' + (t.dns_source === 'blockchain' ? 'blockchain' : t.dns_source === 'static' ? 'static contacts' : 'source not reported') + '. Updated ' + new Date().toISOString();
     $('nodes-loading').className = 'section-sub';
     showEl(grid, true);
   } catch(e) {
@@ -955,8 +955,12 @@ function tepPeerRow(p) {
       const p = await r.json();
       if (current !== seq) return;
       const now = Date.now();
-      const digest = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
-      if (p.dns_source !== 'tep_ledger_live' || !digest(p.network_id) || !digest(p.checkpoint_id) ||
+      const digest = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s) && !/^0+$/.test(s);
+      if (p.dns_source !== 'tep_ledger_live' || p.network_id !== 'e7e05608618c0825af3ab3f92b329d6fce0c083d2c39825025467439f36ff12e' ||
+          p.genesis_id !== 'd92f2415c63da988bd8f721e82b9b82c98bdcbcfdaeb6aa4c2090f22408262e7' ||
+          !digest(p.checkpoint_id) || p.checkpoint_id === '9111be82f3791c0a4b56f5fb0b27e689cf5c5849dfc2d243970f2cb3cfa2c7db' ||
+          !Number.isSafeInteger(p.finalized_count) || p.finalized_count < 1 ||
+          !Number.isSafeInteger(p.validator_set_version) || p.validator_set_version < 1 ||
           !Number.isSafeInteger(p.expires_at) || !Number.isSafeInteger(p.observed_at) ||
           p.expires_at - p.observed_at !== 30 || p.observed_at * 1000 > now || p.expires_at * 1000 <= now ||
           !Array.isArray(p.members) || !p.members.length || p.registered !== p.members.length ||
@@ -981,7 +985,7 @@ function tepPeerRow(p) {
       label.className = 'badge badge-green';
       label.textContent = 'Finalized TEP ledger';
       totals.textContent = p.registered + ' registered · ' + p.confirmed + ' confirmed present';
-      note.textContent = 'Checkpoint ' + p.checkpoint_id.slice(0,16) + '… · ' + new Date(p.observed_at*1000).toISOString();
+      note.textContent = 'Block ' + p.finalized_count + ' · Validator set ' + p.validator_set_version + ' · Checkpoint ' + p.checkpoint_id.slice(0,16) + '… · ' + new Date(p.observed_at*1000).toISOString();
       rows.replaceChildren(frag);
     } catch { if (current===seq) reset(); }
   }
@@ -1001,8 +1005,8 @@ async function loadTEPDetail() {
     const onChain = t.dns_source === 'blockchain';
 
     const src = $('tep-dns-source');
-    src.textContent = onChain ? 'Transport source · Blockchain DNS' : 'Transport source · ' + (t.dns_source === 'static' ? 'Static peer registry' : (t.dns_source || 'unspecified'));
-    src.className = 'badge ' + (onChain ? 'badge-green' : 'badge-yellow');
+    src.textContent = t.app_ready === true ? 'APP ready' : 'APP unavailable';
+    src.className = 'badge ' + (t.app_ready === true ? 'badge-green' : 'badge-yellow');
 
     const peers = Array.isArray(t.peers) ? t.peers : [];
 
@@ -1043,8 +1047,8 @@ async function loadTEPDetail() {
     ident.appendChild(detailRow('TEP Pubkey (X25519)', t.pubkey || '-', true));
     ident.appendChild(detailRowNode('Crypto Mode',
       el('span', 'badge badge-green', t.crypto_mode || '-')));
-    ident.appendChild(detailRowNode('DNS Source',
-      el('span', 'badge ' + (onChain ? 'badge-green' : 'badge-yellow'), t.dns_source === 'static' ? 'Static peer registry' : (t.dns_source || 'Not reported'))));
+    ident.appendChild(detailRowNode('Transport configuration',
+      el('span', 'badge ' + (onChain ? 'badge-green' : 'badge-yellow'), t.dns_source === 'static' ? 'Static contacts' : (t.dns_source || 'Not reported'))));
     ident.appendChild(detailRow('Listen',
       (stats.listen_ip ?? '-') + ':' + (stats.listen_port ?? '-') + ' (UDP)', true));
     ident.appendChild(detailRow('Cryptographic scheme',

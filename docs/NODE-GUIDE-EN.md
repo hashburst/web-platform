@@ -35,7 +35,7 @@ python3 -I -B bin/hb-v223-productive stage --commit "$COMMIT" \
 
 Follow the operations manual to provision the observer identity, dedicated account, ledger, approved bootnodes, hvm.json, site.json and minimum finalized height. Each host needs its own identity. Keep existing ingress and all private keys in place.
 
-For full-node, the local reader on 48009 must report fresh ledger-backed membership, including this node and an admitted remote peer. Verify HB Files with private IPFS on 8091 and the aggregator on 8094. A static peer list or a test checkpoint cannot authorize this step. Keep internal services private.
+For full-node, the local reader on 48009 must report fresh ledger-backed membership, including this node and an admitted remote peer. Verify HB Files with private IPFS on 8091 and the aggregator on 8094. A static peer list or a test checkpoint cannot authorize this step. Keep internal services private. Two peers can exchange messages. A relay does not acquire a vote by forwarding traffic. Ledger finality requires a quorum of the certified validator set. Mining requires separate activation.
 
 ## 4. Start the approved host
 

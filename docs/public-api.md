@@ -352,3 +352,11 @@ Issues: <https://github.com/hashburst>
 This document describes the API as verified on the date at the top. If an
 endpoint behaves differently from what is written here, the document is wrong —
 report it.
+
+## Certified membership and transport
+
+The dashboard requires the pinned G4 network and genesis, a nonzero checkpoint
+other than the G7 exercise, a positive finalized_count and validator_set_version.
+The portal does not verify signatures itself. The gateway must forward only
+the public summary from the verified reader. Transport configuration can
+remain static while the membership list follows the finalized ledger.

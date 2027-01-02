@@ -35,7 +35,7 @@ python3 -I -B bin/hb-v223-productive stage --commit "$COMMIT" \
 
 Segui il manuale operativo per predisporre identità dell’osservatore, utente dedicato, ledger, bootnode approvati, hvm.json, site.json e altezza minima finalizzata. Ogni macchina richiede una propria identità. Conserva l’ingresso esistente e le chiavi private dove si trovano.
 
-Per full-node, il lettore locale su 48009 deve restituire iscrizioni aggiornate dal ledger per il nodo locale e almeno un peer remoto ammesso. Verifica HB Files con IPFS privato su 8091 e l’aggregatore su 8094. Un registro statico o un checkpoint di test non autorizzano il passaggio. Mantieni privati i servizi interni.
+Per full-node, il lettore locale su 48009 deve restituire iscrizioni aggiornate dal ledger per il nodo locale e almeno un peer remoto ammesso. Verifica HB Files con IPFS privato su 8091 e l’aggregatore su 8094. Un registro statico o un checkpoint di test non autorizzano il passaggio. Mantieni privati i servizi interni. Due peer possono scambiarsi messaggi. Inoltrare il traffico non attribuisce un voto. La finalizzazione richiede il quorum dei validator certificati. Il mining richiede un’attivazione separata.
 
 ## 4. Avvia la macchina autorizzata
 
