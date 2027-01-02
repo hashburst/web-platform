@@ -235,11 +235,21 @@ header("X-Content-Type-Options: nosniff");
   <div class="ep">
     <div class="ep-head">
       <span class="method">GET</span>
+      <span class="path">/api/hashburst/tep/registry</span>
+      <span class="tag public">public</span>
+    </div>
+    <p>Finalized HB-TEP membership and fresh presence proofs. Check the network, genesis, checkpoint,
+    block count, validator set version and expiry. A snapshot expires after 30 seconds.
+    Missing proof returns an unavailable status. Transport contacts remain separate.</p>
+  </div>
+  <div class="ep">
+    <div class="ep-head">
+      <span class="method">GET</span>
       <span class="path">/api/tep/</span>
       <span class="tag public">public</span>
     </div>
     <p class="lead">Status of HB-TEP, the encrypted transport layer: X25519 ECDH key
-    agreement, AES-256-GCM authenticated encryption, peer addresses resolved on-chain.</p>
+    agreement, AES-256-GCM authenticated encryption, transport contacts reported by the peer service.</p>
     <p>Fields: <code>node_id</code>, <code>pubkey</code>, <code>crypto_mode</code>,
     <code>dns_source</code>, <code>peers[]</code>, <code>stats{}</code>.</p>
     <ul>
